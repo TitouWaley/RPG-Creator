@@ -1,0 +1,317 @@
+<Window xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        xmlns:models="clr-namespace:RpgCreator.Models"
+        mc:Ignorable="d" d:DesignWidth="1200" d:DesignHeight="800"
+        x:Class="RpgCreator.MainWindow"
+        Title="AION : La Tour de l'Éternité"
+        Width="1280" Height="850"
+        WindowStartupLocation="CenterScreen"
+        FontFamily="Palatino Linotype, Palatino, Georgia, Serif">
+
+    <Window.Background>
+        <ImageBrush Source="avares://RpgCreator/Assets/AionBackground.png" Stretch="UniformToFill" Opacity="0.9"/>
+    </Window.Background>
+
+    <Window.Styles>
+        <Style Selector="TextBlock">
+            <Setter Property="Foreground" Value="#b0c4de"/>
+        </Style>
+        <Style Selector="TextBlock.h1">
+            <Setter Property="Foreground" Value="#6495ed"/>
+            <Setter Property="FontSize" Value="34"/>
+            <Setter Property="FontWeight" Value="SemiBold"/>
+            <Setter Property="HorizontalAlignment" Value="Center"/>
+            <Setter Property="Margin" Value="0,0,0,40"/>
+            <Setter Property="Effect">
+                <DropShadowEffect Color="#00bfff" BlurRadius="20" Opacity="0.8"/>
+            </Setter>
+        </Style>
+
+        <Style Selector="Button">
+            <Setter Property="Background" Value="#102a44"/>
+            <Setter Property="Foreground" Value="#87cefa"/>
+            <Setter Property="BorderThickness" Value="0"/>
+            <Setter Property="Padding" Value="25,12"/>
+            <Setter Property="FontSize" Value="16"/>
+            <Setter Property="Cursor" Value="Hand"/>
+            <Setter Property="CornerRadius" Value="8"/>
+            <Setter Property="FocusAdorner" Value="{x:Null}"/>
+            <Setter Property="RenderTransformOrigin" Value="50%,50%"/>
+            <Setter Property="RenderTransform" Value="scale(1)"/>
+            <Setter Property="Transitions">
+                <Transitions>
+                    <TransformOperationsTransition Property="RenderTransform" Duration="0:0:0.2" Easing="CircularEaseOut"/>
+                    <BrushTransition Property="Background" Duration="0:0:0.2"/>
+                </Transitions>
+            </Setter>
+        </Style>
+        <Style Selector="Button:pointerover">
+            <Setter Property="RenderTransform" Value="scale(1.1)"/> 
+            <Setter Property="ZIndex" Value="10"/>
+        </Style>
+        <Style Selector="Button:pointerover /template/ ContentPresenter">
+            <Setter Property="Background" Value="#1c3d5a"/>
+            <Setter Property="Foreground" Value="#ffffff"/>
+        </Style>
+        <Style Selector="Button:disabled">
+            <Setter Property="Foreground" Value="#555"/>
+            <Setter Property="Background" Value="#050a10"/>
+            <Setter Property="RenderTransform" Value="scale(1)"/>
+        </Style>
+
+        <Style Selector="TextBox, NumericUpDown">
+            <Setter Property="Background" Value="#05101a"/>
+            <Setter Property="Foreground" Value="#e0ffff"/>
+            <Setter Property="BorderThickness" Value="0"/>
+            <Setter Property="CornerRadius" Value="4"/>
+            <Setter Property="Height" Value="45"/>
+        </Style>
+    </Window.Styles>
+
+    <Grid>
+        <Border Background="#D905080a">
+            <Border Margin="20">
+                <Grid RowDefinitions="*, Auto">
+                    
+                    <Panel Grid.Row="0">
+                        
+                        <StackPanel x:Name="PageIdentite" IsVisible="True" Spacing="40" VerticalAlignment="Center" HorizontalAlignment="Center">
+                            <TextBlock Text="✦ IDENTITÉ ✦" Classes="h1"/>
+                            <TextBlock Text="Nommez votre Daeva." FontStyle="Italic" HorizontalAlignment="Center" Foreground="#87cefa" FontSize="20"/>
+                            <TextBox x:Name="SaisieNom" Watermark="Nom du personnage..." TextChanged="SurChangementNom" Width="450" HorizontalAlignment="Center" TextAlignment="Center" FontSize="24"/>
+                        </StackPanel>
+
+                        <StackPanel x:Name="PageRace" IsVisible="False" Spacing="20" VerticalAlignment="Center" HorizontalAlignment="Center">
+                            <TextBlock Text="✦ FACTION ✦" Classes="h1"/>
+                            <TextBlock Text="Servir la Lumière ou embrasser les Ténèbres ?" FontStyle="Italic" HorizontalAlignment="Center" Foreground="#87cefa"/>
+                            
+                            <ListBox x:Name="ListeSelectionRace" SelectionChanged="SurChangementRace" Background="Transparent">
+                                <ListBox.Styles>
+                                    <Style Selector="ListBoxItem">
+                                        <Setter Property="Background" Value="Transparent"/>
+                                        <Setter Property="Padding" Value="0"/>
+                                        <Setter Property="Margin" Value="25"/>
+                                        <Setter Property="Cursor" Value="Hand"/>
+                                        <Setter Property="Template">
+                                            <ControlTemplate>
+                                                <ContentPresenter Content="{TemplateBinding Content}" 
+                                                                  ContentTemplate="{TemplateBinding ContentTemplate}"
+                                                                  Background="Transparent"
+                                                                  HorizontalContentAlignment="Stretch"
+                                                                  VerticalContentAlignment="Stretch"/>
+                                            </ControlTemplate>
+                                        </Setter>
+                                    </Style>
+                                    <Style Selector="ListBoxItem:pointerover Border#BordureCarte">
+                                        <Setter Property="RenderTransform" Value="scale(1.1)"/>
+                                        <Setter Property="BoxShadow" Value="0 15 40 5 #00bfff"/>
+                                    </Style>
+                                    <Style Selector="ListBoxItem:pointerover"><Setter Property="ZIndex" Value="100"/></Style>
+
+                                    <Style Selector="ListBoxItem:selected Border#BordureCarte">
+                                        <Setter Property="BorderBrush" Value="#87cefa"/>
+                                        <Setter Property="RenderTransform" Value="scale(1.1)"/>
+                                        <Setter Property="BoxShadow" Value="0 0 50 10 #87cefa"/>
+                                        <Setter Property="Background" Value="#1a2a3a"/>
+                                        <Setter Property="ZIndex" Value="90"/>
+                                    </Style>
+                                </ListBox.Styles>
+
+                                <ListBox.ItemsPanel><ItemsPanelTemplate><WrapPanel HorizontalAlignment="Center"/></ItemsPanelTemplate></ListBox.ItemsPanel>
+                                <ListBox.ItemTemplate>
+                                    <DataTemplate x:DataType="models:RaceBase">
+                                        <Border x:Name="BordureCarte" Width="400" Height="550" CornerRadius="20" ClipToBounds="True" BoxShadow="0 10 20 0 #000"
+                                                BorderThickness="4" BorderBrush="Transparent">
+                                            <Border.Transitions>
+                                                <Transitions>
+                                                    <TransformOperationsTransition Property="RenderTransform" Duration="0:0:0.2" Easing="CircularEaseOut"/>
+                                                    <BoxShadowsTransition Property="BoxShadow" Duration="0:0:0.2" Easing="CircularEaseOut"/>
+                                                    <BrushTransition Property="BorderBrush" Duration="0:0:0.2"/>
+                                                </Transitions>
+                                            </Border.Transitions>
+                                            <Border.Background>
+                                                <LinearGradientBrush StartPoint="0%,0%" EndPoint="0%,100%">
+                                                    <GradientStop Color="#0a1a2a" Offset="0" />
+                                                    <GradientStop Color="#050a10" Offset="1" />
+                                                </LinearGradientBrush>
+                                            </Border.Background>
+                                            <Grid RowDefinitions="*, Auto">
+                                                <Image Grid.Row="0" Source="{Binding Image}" Stretch="UniformToFill"/>
+                                                <Border Grid.Row="1" Background="#E6050a10" Padding="25">
+                                                    <StackPanel Spacing="10">
+                                                        <TextBlock Text="{Binding Nom}" TextAlignment="Center" FontSize="32" FontWeight="Bold" Foreground="#fff"/>
+                                                        <TextBlock Text="{Binding Description}" TextAlignment="Center" FontSize="16" FontStyle="Italic" Foreground="#87cefa" TextWrapping="Wrap"/>
+                                                    </StackPanel>
+                                                </Border>
+                                            </Grid>
+                                        </Border>
+                                    </DataTemplate>
+                                </ListBox.ItemTemplate>
+                            </ListBox>
+                            <TextBlock x:Name="TxtBonusRace" Text="-" Foreground="#87cefa" HorizontalAlignment="Center" FontStyle="Italic" FontSize="20" Margin="0,30,0,0"/>
+                        </StackPanel>
+
+                        <StackPanel x:Name="PageClasse" IsVisible="False" Spacing="20" VerticalAlignment="Center" HorizontalAlignment="Center">
+                            <TextBlock Text="✦ ASCENSION ✦" Classes="h1"/>
+                            <TextBlock Text="Choisissez votre Voie Primaire" FontStyle="Italic" HorizontalAlignment="Center" Foreground="#87cefa" FontSize="18"/>
+                            
+                            <ListBox x:Name="ListeSelectionArchetype" SelectionChanged="SurChangementArchetype" Height="340" Background="Transparent">
+                                <ListBox.Styles>
+                                    <Style Selector="ListBoxItem">
+                                        <Setter Property="Background" Value="Transparent"/><Setter Property="Padding" Value="0"/><Setter Property="Margin" Value="25"/><Setter Property="Cursor" Value="Hand"/>
+                                        <Setter Property="Template">
+                                            <ControlTemplate>
+                                                <ContentPresenter Content="{TemplateBinding Content}" ContentTemplate="{TemplateBinding ContentTemplate}" Background="Transparent"/>
+                                            </ControlTemplate>
+                                        </Setter>
+                                    </Style>
+                                    <Style Selector="ListBoxItem:pointerover Border#BordureCarte"><Setter Property="RenderTransform" Value="scale(1.1)"/><Setter Property="BoxShadow" Value="0 15 40 5 #00bfff"/></Style>
+                                    <Style Selector="ListBoxItem:pointerover"><Setter Property="ZIndex" Value="100"/></Style>
+                                    <Style Selector="ListBoxItem:selected Border#BordureCarte">
+                                        <Setter Property="BorderBrush" Value="#87cefa"/><Setter Property="RenderTransform" Value="scale(1.1)"/><Setter Property="BoxShadow" Value="0 0 50 10 #87cefa"/><Setter Property="Background" Value="#1a2a3a"/><Setter Property="ZIndex" Value="90"/>
+                                    </Style>
+                                </ListBox.Styles>
+                                <ListBox.ItemsPanel><ItemsPanelTemplate><WrapPanel HorizontalAlignment="Center"/></ItemsPanelTemplate></ListBox.ItemsPanel>
+                                <ListBox.ItemTemplate>
+                                    <DataTemplate x:DataType="models:Archetype">
+                                        <Border x:Name="BordureCarte" Width="240" Height="320" CornerRadius="16" ClipToBounds="True" BoxShadow="0 5 15 0 #000" BorderThickness="4" BorderBrush="Transparent">
+                                            <Border.Transitions><Transitions><TransformOperationsTransition Property="RenderTransform" Duration="0:0:0.2" Easing="CircularEaseOut"/><BoxShadowsTransition Property="BoxShadow" Duration="0:0:0.2" Easing="CircularEaseOut"/><BrushTransition Property="BorderBrush" Duration="0:0:0.2"/></Transitions></Border.Transitions>
+                                            <Border.Background><SolidColorBrush Color="#0a1a2a"/></Border.Background>
+                                            <Grid RowDefinitions="*, Auto">
+                                                <Image Grid.Row="0" Source="{Binding Image}" Stretch="UniformToFill"/>
+                                                <Border Grid.Row="1" Background="#E6050a10" Padding="15">
+                                                    <TextBlock Text="{Binding Nom}" TextAlignment="Center" FontSize="20" FontWeight="Bold" Foreground="#fff"/>
+                                                </Border>
+                                            </Grid>
+                                        </Border>
+                                    </DataTemplate>
+                                </ListBox.ItemTemplate>
+                            </ListBox>
+
+                            <Border Height="20" />
+                            <TextBlock Text="Choisissez votre Destinée (Daeva)" FontStyle="Italic" HorizontalAlignment="Center" Foreground="#87cefa" FontSize="18"/>
+                            
+                            <ListBox x:Name="ListeSelectionClasse" SelectionChanged="SurChangementClasse" Height="340" Background="Transparent">
+                                <ListBox.Styles>
+                                    <Style Selector="ListBoxItem">
+                                        <Setter Property="Background" Value="Transparent"/><Setter Property="Padding" Value="0"/><Setter Property="Margin" Value="25"/><Setter Property="Cursor" Value="Hand"/>
+                                        <Setter Property="Template">
+                                            <ControlTemplate>
+                                                <ContentPresenter Content="{TemplateBinding Content}" ContentTemplate="{TemplateBinding ContentTemplate}" Background="Transparent"/>
+                                            </ControlTemplate>
+                                        </Setter>
+                                    </Style>
+                                    <Style Selector="ListBoxItem:pointerover Border#BordureCarte"><Setter Property="RenderTransform" Value="scale(1.1)"/><Setter Property="BoxShadow" Value="0 15 40 5 #00bfff"/></Style>
+                                    <Style Selector="ListBoxItem:pointerover"><Setter Property="ZIndex" Value="100"/></Style>
+                                    <Style Selector="ListBoxItem:selected Border#BordureCarte">
+                                        <Setter Property="BorderBrush" Value="#87cefa"/><Setter Property="RenderTransform" Value="scale(1.1)"/><Setter Property="BoxShadow" Value="0 0 50 10 #87cefa"/><Setter Property="Background" Value="#1a2a3a"/><Setter Property="ZIndex" Value="90"/>
+                                    </Style>
+                                </ListBox.Styles>
+                                <ListBox.ItemsPanel><ItemsPanelTemplate><WrapPanel HorizontalAlignment="Center"/></ItemsPanelTemplate></ListBox.ItemsPanel>
+                                <ListBox.ItemTemplate>
+                                    <DataTemplate x:DataType="models:ClasseBase">
+                                        <Border x:Name="BordureCarte" Width="240" Height="320" CornerRadius="16" ClipToBounds="True" BoxShadow="0 5 15 0 #000" BorderThickness="4" BorderBrush="Transparent">
+                                            <Border.Transitions><Transitions><TransformOperationsTransition Property="RenderTransform" Duration="0:0:0.2" Easing="CircularEaseOut"/><BoxShadowsTransition Property="BoxShadow" Duration="0:0:0.2" Easing="CircularEaseOut"/><BrushTransition Property="BorderBrush" Duration="0:0:0.2"/></Transitions></Border.Transitions>
+                                            <Border.Background><SolidColorBrush Color="#0a1a2a"/></Border.Background>
+                                            <Grid RowDefinitions="*, Auto">
+                                                <Image Grid.Row="0" Source="{Binding Image}" Stretch="UniformToFill"/>
+                                                <Border Grid.Row="1" Background="#E6050a10" Padding="15">
+                                                    <TextBlock Text="{Binding Nom}" TextAlignment="Center" FontSize="20" FontWeight="Bold" Foreground="#fff"/>
+                                                </Border>
+                                            </Grid>
+                                        </Border>
+                                    </DataTemplate>
+                                </ListBox.ItemTemplate>
+                            </ListBox>
+                        </StackPanel>
+
+                        <StackPanel x:Name="PageStats" IsVisible="False" Spacing="30" VerticalAlignment="Center" HorizontalAlignment="Center" Width="700">
+                            <TextBlock Text="✦ ESSENCE ✦" Classes="h1"/>
+                            <Button x:Name="BtnLancerDes" Content="✧ RÉCOLTER L'ÉTHER (LANCER) ✧" Click="SurClicLancerDes" HorizontalAlignment="Stretch" Height="70" FontSize="22" FontWeight="Bold"/>
+                            
+                            <Grid ColumnDefinitions="Auto, *, Auto" Margin="0,30">
+                                <TextBlock Text="Puissance d'Éther :" Foreground="#87cefa" FontSize="24"/>
+                                <TextBlock x:Name="TxtPointsReserve" Text="0" Grid.Column="2" FontWeight="Bold" Foreground="#00bfff" FontSize="36" Effect="drop-shadow(0 0 15 #00bfff)"/>
+                            </Grid>
+
+                            <StackPanel Spacing="25">
+                                <Grid ColumnDefinitions="180, *"><TextBlock Text="PUISSANCE" VerticalAlignment="Center" FontSize="22"/><NumericUpDown Grid.Column="1" x:Name="NumPuissance" Minimum="1" ValueChanged="SurChangementStats"/></Grid>
+                                <Grid ColumnDefinitions="180, *"><TextBlock Text="VOLONTÉ" VerticalAlignment="Center" FontSize="22"/><NumericUpDown Grid.Column="1" x:Name="NumVolonte" Minimum="1" ValueChanged="SurChangementStats"/></Grid>
+                                <Grid ColumnDefinitions="180, *"><TextBlock Text="AGILITÉ" VerticalAlignment="Center" FontSize="22"/><NumericUpDown Grid.Column="1" x:Name="NumAgilite" Minimum="1" ValueChanged="SurChangementStats"/></Grid>
+                            </StackPanel>
+                            <TextBlock x:Name="TxtErreur" Foreground="#ff4500" FontWeight="Bold" TextWrapping="Wrap" HorizontalAlignment="Center" Margin="0,20" FontSize="18"/>
+                        </StackPanel>
+
+                        <StackPanel x:Name="PageHeritage" IsVisible="False" Spacing="40" VerticalAlignment="Center" HorizontalAlignment="Center">
+                            <TextBlock Text="✦ HÉRITAGE DES ANCIENS ✦" Classes="h1"/>
+                            
+                            <TextBlock Text="Fouillez les ruines pour obtenir un artefact perdu..." 
+                                       FontStyle="Italic" HorizontalAlignment="Center" Foreground="#87cefa" FontSize="20"/>
+
+                            <Border Width="400" Height="250" Background="#102030" CornerRadius="20" BorderBrush="#1c3d5a" BorderThickness="2" BoxShadow="0 0 40 5 #000">
+                                <StackPanel VerticalAlignment="Center" Spacing="20">
+                                    <TextBlock x:Name="TxtNomArtefact" Text="?" FontSize="32" FontWeight="Bold" Foreground="#fff" HorizontalAlignment="Center" TextAlignment="Center"/>
+                                    <TextBlock x:Name="TxtDescArtefact" Text="En attente..." FontSize="18" Foreground="#87cefa" HorizontalAlignment="Center" FontStyle="Italic" TextWrapping="Wrap" MaxWidth="350" TextAlignment="Center"/>
+                                </StackPanel>
+                            </Border>
+
+                            <Button x:Name="BtnArtefact" Content="✧ SONDER L'ABYSSE (ALÉATOIRE) ✧" Click="SurClicArtefact" HorizontalAlignment="Center" Width="350" Height="60" FontSize="18" FontWeight="Bold"/>
+                        </StackPanel>
+
+                        <ScrollViewer x:Name="PageFinale" IsVisible="False" VerticalAlignment="Center" HorizontalAlignment="Center">
+                            <StackPanel Spacing="40">
+                                <TextBlock Text="✦ ASCENSION COMPLÈTE ✦" Classes="h1"/>
+                                <Border x:Name="BordureApercu" Width="600" CornerRadius="20" Background="#E6050a10" Padding="50" BoxShadow="0 0 60 10 #00bfff">
+                                    <StackPanel Spacing="30">
+                                        <StackPanel Orientation="Horizontal" HorizontalAlignment="Center" Spacing="20">
+                                            <TextBlock Text="❈" Foreground="#00bfff" FontSize="28"/>
+                                            <TextBlock Text="PROFIL DU DAEVA" FontSize="36" FontWeight="Bold" Foreground="#fff"/>
+                                            <TextBlock Text="❈" Foreground="#00bfff" FontSize="28"/>
+                                        </StackPanel>
+                                        <Separator Background="#1c3d5a" Height="2"/>
+                                        <Grid ColumnDefinitions="120, *" RowDefinitions="Auto, Auto">
+                                            <TextBlock Text="NOM" Foreground="#4682b4" Grid.Row="0" VerticalAlignment="Bottom" FontSize="16"/>
+                                            <TextBlock x:Name="ApercuNom" Text="-" FontSize="32" FontWeight="Bold" Foreground="#fff" Grid.Column="1"/>
+                                            <TextBlock Text="CLASSE" Foreground="#4682b4" Grid.Row="1" Margin="0,20,0,0" VerticalAlignment="Bottom" FontSize="16"/>
+                                            <TextBlock x:Name="ApercuRaceClasse" Text="-" FontSize="24" Foreground="#87cefa" Grid.Row="1" Grid.Column="1" Margin="0,20,0,0"/>
+                                        </Grid>
+                                        <Separator Background="#1c3d5a" Height="2"/>
+                                        <Grid ColumnDefinitions="*,20,*,20,*">
+                                            <StackPanel><TextBlock Text="PUI" Foreground="#4682b4" HorizontalAlignment="Center"/><TextBlock x:Name="ValPuissance" Text="0" Foreground="#fff" FontSize="36" HorizontalAlignment="Center"/></StackPanel>
+                                            <StackPanel Grid.Column="2"><TextBlock Text="VOL" Foreground="#4682b4" HorizontalAlignment="Center"/><TextBlock x:Name="ValVolonte" Text="0" Foreground="#fff" FontSize="36" HorizontalAlignment="Center"/></StackPanel>
+                                            <StackPanel Grid.Column="4"><TextBlock Text="AGI" Foreground="#4682b4" HorizontalAlignment="Center"/><TextBlock x:Name="ValAgilite" Text="0" Foreground="#fff" FontSize="36" HorizontalAlignment="Center"/></StackPanel>
+                                        </Grid>
+                                        <Separator Background="#1c3d5a" Height="2"/>
+                                        <TextBlock Text="COMPÉTENCES STIGMA" Foreground="#4682b4" FontSize="16"/>
+                                        <ListBox x:Name="ListeCompetences" Background="Transparent" BorderThickness="0"/>
+                                        <TextBlock Text="INVENTAIRE" Foreground="#4682b4" Margin="0,20,0,0" FontSize="16"/>
+                                        <ListBox x:Name="ListeInventaire" Background="Transparent" BorderThickness="0"/>
+                                    </StackPanel>
+                                </Border>
+                                <Button Content="SAUVEGARDER LE DAEVA" Click="SurClicExportImage" HorizontalAlignment="Center" Width="350" Height="60" FontSize="18" FontWeight="Bold"/>
+                            </StackPanel>
+                        </ScrollViewer>
+                    </Panel>
+
+                    <Border Grid.Row="1" 
+                            Background="#050a10" 
+                            BorderThickness="1" 
+                            BorderBrush="#1c3d5a"
+                            CornerRadius="35" 
+                            Margin="40, 0, 40, 30"
+                            BoxShadow="0 10 30 0 #000000"
+                            Padding="10">
+                        <Grid ColumnDefinitions="*, Auto, *">
+                            <Button x:Name="BtnRetour" Content="← RETOUR" Click="SurClicRetour" HorizontalAlignment="Left" Width="180" Margin="30,0" VerticalAlignment="Center" IsEnabled="False"/>
+                            <TextBlock Grid.Column="1" Text="❖" Foreground="#1c3d5a" FontSize="40" VerticalAlignment="Center"/>
+                            <Button x:Name="BtnSuivant" Content="SUIVANT →" Click="SurClicSuivant" Grid.Column="2" HorizontalAlignment="Right" Width="180" Margin="30,0" VerticalAlignment="Center"/>
+                        </Grid>
+                    </Border>
+                    
+                </Grid>
+            </Border>
+        </Border>
+    </Grid>
+</Window>
